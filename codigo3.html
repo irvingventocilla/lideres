@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Campaña</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #555;
+            text-align: center;
+        }
+        .header-info {
+            background-color: #f1f1f1;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .header-info strong {
+            color: #007bff;
+        }
+        .premio-total {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e94e77;
+            margin-top: 10px;
+            padding: 5px;
+            border: 2px solid #e94e77;
+            display: inline-block;
+            border-radius: 5px;
+        }
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .chart-group {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        .chart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .chart-item .label {
+            font-weight: bold;
+            flex-basis: 30%;
+        }
+        .chart-item .progress-bar {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 10px;
+            flex-grow: 1;
+            margin: 0 10px;
+            position: relative;
+        }
+        .chart-item .progress {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease-in-out;
+            background-color: #28a745;
+        }
+        .chart-item .percentage {
+            width: 50px;
+            text-align: right;
+            font-weight: bold;
+        }
+        .chart-item .premio {
+            width: 100px;
+            text-align: right;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .progress-text {
+            font-size: 0.9em;
+            color: #666;
+            text-align: right;
+            flex-basis: 15%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="header-container"></div>
+        <div id="info-container">
+            </div>
+    </div>
+
+    <script>
+        const data = {
+            "1197A": {
+                "FILTRO": "1197A",
+                "zona": "CENTRO",
+                "ruta": "CMUCAN03",
+                "idgrupo": 1197,
+                "grupo": "SAN BARTOLO",
+                "marca": "Contigo Mujer",
+                "segmento": "Pionera 1",
+                "Prim_Nombre": "MONICA",
+                "lider": "MONICA LORENA WAIZER CARRILLO",
+                "Cartera": 22,
+                "CV": 2,
+                "porcentajeIP": 91,
+                "Comision_total": 140,
+                "bono": { "meta": 7, "avance": 2, "premio": 70 },
+                "TC": { "meta": 4, "avance": 2, "premio": 30 },
+                "ANT": { "meta": 0, "avance": 0, "premio": 0 },
+                "crece": { "meta": 4, "avance": 1, "premio": 40 },
+                "mantiene": { "meta": 0, "avance": 0, "premio": 0 }
+            },
+            "1173A": {
+                "FILTRO": "1173A",
+                "zona": "CENTRO",
+                "ruta": "CMUCAN03",
+                "idgrupo": 1173,
+                "grupo": "QUILMANA",
+                "marca": "Contigo Mujer",
+                "segmento": "Pionera 1",
+                "Prim_Nombre": "KAREN",
+                "lider": "KAREN EDITH CUZCANO GARCIA",
+                "Cartera": 38,
+                "CV": 20,
+                "porcentajeIP": 46,
+                "Comision_total": 112,
+                "bono": { "meta": 7, "avance": 3, "premio": 70 },
+                "TC": { "meta": 7, "avance": 2, "premio": 30 },
+                "ANT": { "meta": 4, "avance": 1, "premio": 12 },
+                "crece": { "meta": 0, "avance": 0, "premio": 0 },
+                "mantiene": { "meta": 0, "avance": 0, "premio": 0 }
+            },
+            "1169A": {
+                "FILTRO": "1169A",
+                "zona": "CENTRO",
+                "ruta": "CMUCAN03",
+                "idgrupo": 1169,
+                "grupo": "LUNAHUANA",
+                "marca": "Contigo Mujer",
+                "segmento": "Grandiosa",
+                "Prim_Nombre": "VICTORIA",
+                "lider": "VICTORIA MELCHORA LUYO VILLANUEVA",
+                "Cartera": 79,
+                "CV": 0,
+                "porcentajeIP": 100,
+                "Comision_total": 301,
+                "bono": { "meta": 12, "avance": 3, "premio": 120 },
+                "TC": { "meta": 13, "avance": 1, "premio": 60 },
+                "ANT": { "meta": 12, "avance": 0, "premio": 36 },
+                "crece": { "meta": 5, "avance": 1, "premio": 50 },
+                "mantiene": { "meta": 0, "avance": 0, "premio": 0 }
+            }
+            // Aquí debes agregar el resto de tus 1200 clientes en este mismo formato.
+        };
+
+        const headerContainer = document.getElementById('header-container');
+        const infoContainer = document.getElementById('info-container');
+
+        function displayData(clienteId) {
+            const clienteData = data[clienteId];
+            if (!clienteData) {
+                headerContainer.innerHTML = '<h2>¡Bienvenido!</h2>';
+                infoContainer.innerHTML = '<p style="text-align:center;">Por favor, use el enlace personalizado para ver su información.</p>';
+                return;
+            }
+            
+            // Generar el HTML para el encabezado
+            headerContainer.innerHTML = `
+                <div class="header-info">
+                    <p><strong>Grupo:</strong> ${clienteData.grupo}</p>
+                    <p><strong>Marca:</strong> ${clienteData.marca}</p>
+                    <p><strong>Segmento:</strong> ${clienteData.segmento}</p>
+                    <h2>Hola, ${clienteData.Prim_Nombre}</h2>
+                    <p class="premio-total">Este mes podrías ganar: S/ ${clienteData.Comision_total}</p>
+                </div>
+            `;
+            
+            // Generar el HTML para los gráficos de avance
+            let htmlContent = `<div class="chart-container">`;
+            const camposAvance = ["bono", "TC", "ANT", "crece", "mantiene"];
+            camposAvance.forEach(key => {
+                const avance = clienteData[key];
+                if (avance.meta > 0) {
+                    const porcentaje = (avance.avance / avance.meta) * 100;
+                    const color = porcentaje >= 100 ? '#28a745' : porcentaje > 50 ? '#ffc107' : '#dc3545';
+                    
+                    htmlContent += `
+                        <div class="chart-group">
+                            <h2>${key.toUpperCase()}</h2>
+                            <div class="chart-item">
+                                <div class="label">Avance:</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: ${porcentaje}%; background-color: ${color};"></div>
+                                </div>
+                                <div class="percentage">${porcentaje.toFixed(0)}%</div>
+                                <div class="progress-text">${avance.avance} de ${avance.meta}</div>
+                            </div>
+                            <div class="chart-item">
+                                <div class="label">Potencial de Premio:</div>
+                                <div class="premio">S/ ${avance.premio}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            htmlContent += `</div>`;
+            infoContainer.innerHTML = htmlContent;
+        }
+
+        function checkHash() {
+            const clienteId = window.location.hash.substring(1);
+            displayData(clienteId);
+        }
+
+        window.addEventListener('hashchange', checkHash);
+        checkHash();
+    </script>
+</body>
+</html>
